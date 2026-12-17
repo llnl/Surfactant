@@ -147,7 +147,7 @@ def identify_file_type(filepath: str, context: ContextEntry | None = None) -> li
             if magic_bytes[:4] in [b"\xca\xfe\xba\xbf", b"\xbf\xba\xfe\xca"]:
                 filetype_matches.append("MACHOFAT64")
             # Apple fat EFI binaries
-            if magic_bytes[:4] == b"\x0e\xf1\xfa\b9":
+            if magic_bytes[:4] == b"\x0e\xf1\xfa\xb9":
                 filetype_matches.append("EFIFAT")
             # NOTE: the MACH032 and MACHO64 (normal byte order) magic may be located
             # at offset 0x1000 in some files
@@ -179,13 +179,13 @@ def identify_file_type(filepath: str, context: ContextEntry | None = None) -> li
                 filetype_matches.append("COFF")
             # XCOFF:
             # https://www.ibm.com/docs/en/aix/7.3?topic=formats-xcoff-object-file-format
-            if magic_bytes[:2] == "\x1d\x00":
+            if magic_bytes[:2] == b"\x1d\x00":
                 filetype_matches.append("XCOFF32")
-            if magic_bytes[:2] == "\xf7\x01":
+            if magic_bytes[:2] == b"\xf7\x01":
                 filetype_matches.append("XCOFF64")
             # ECOFF:
             # https://web.archive.org/web/20160305114748/http://h41361.www4.hp.com/docs/base_doc/DOCUMENTATION/V50A_ACRO_SUP/OBJSPEC.PDF
-            if magic_bytes[:2] in ("\x83\x01", "\x88\x01", "\x8f\x01"):
+            if magic_bytes[:2] in (b"\x83\x01", b"\x88\x01", b"\x8f\x01"):
                 filetype_matches.append("ECOFF")
             # AR:
             # https://www.garykessler.net/library/file_sigs.html
