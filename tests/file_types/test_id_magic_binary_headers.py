@@ -12,8 +12,8 @@ from surfactant.filetypeid.id_magic import identify_file_type
     [
         (b"\xb9\xfa\xf1\x0e", ["EFIFAT"]),
         (b"\x01\xdf", ["XCOFF32"]),
-        (b"\x01\xef", ["XCOFF64"]), # AIX 4.3
-        (b"\x01\xf7", ["XCOFF64"]), # AIX 5.1 and later
+        (b"\x01\xef", ["XCOFF64"]),  # AIX 4.3
+        (b"\x01\xf7", ["XCOFF64"]),  # AIX 5.1 and later
         (b"\x83\x01", ["ECOFF"]),
         (b"\x88\x01", ["ECOFF"]),
         (b"\x8f\x01", ["ECOFF"]),
