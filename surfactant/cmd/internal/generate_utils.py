@@ -52,7 +52,7 @@ class SpecimenContextParamType(click.Path):
             filepath = pathlib.Path(filename[4:])
             return "DIR", filepath, filepath
         if filename.startswith("context:"):
-            filepath = pathlib.Path(filename[7:])
+            filepath = pathlib.Path(filename[8:])
             return "CONTEXT", filepath, None
         return "", pathlib.Path(filename), None
 
