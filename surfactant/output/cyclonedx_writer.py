@@ -65,14 +65,8 @@ def write_sbom(sbom: SBOM, outfile) -> None:
         # ensure we have a Dependency entry for the parent
         if parent_uuid not in cdx_rels:
             cdx_rels[parent_uuid] = Dependency(ref=BomRef(parent_uuid))
-        parent_dep = cdx_rels[parent_uuid]
-
-        if rel_type == "CONTAINS":
-            parent_dep.dependencies.add(Dependency(ref=BomRef(child_uuid)))
-        elif rel_type in ("USES", "DEPENDS_ON", "REQUIRES"):
-            parent_dep.add_scope_dependency(Dependency(ref=BomRef(child_uuid)), scope="runtime")
-        else:
-            parent_dep.add_scope_dependency(Dependency(ref=BomRef(child_uuid)), scope="unknown")
+        # CycloneDX 1.5 represents direct dependencies as references without an edge scope.
+        cdx_rels[parent_uuid].dependencies.add(Dependency(ref=BomRef(child_uuid)))
 
     # Attach all built dependencies to the BOM
     for dep in cdx_rels.values():
